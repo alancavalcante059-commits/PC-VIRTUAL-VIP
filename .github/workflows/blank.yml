@@ -1,0 +1,47 @@
+
+name: PC VIRTUAL VIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-virtual-vip
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: PC VIRTUAL VIP
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Iniciar computador
+        shell: pwsh
+        run: |
+          Write-Host "PC VIRTUAL VIP"
+          Write-Host "Windows iniciado"
+
+      - name: Verificar processador
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_Processor |
+          Select-Object Name
+
+      - name: Verificar memoria
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_ComputerSystem |
+          Select-Object TotalPhysicalMemory
+
+      - name: Verificar placa de video
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_VideoController |
+          Select-Object Name
+
+      - name: Finalizar
+        run: echo "PC VIRTUAL VIP pronto"
+
